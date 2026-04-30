@@ -16,12 +16,23 @@ int cs122a_main() {
   up = &uart[0];  // test UART0
   uprints(up, "Enter lines from serial terminal 0\n\r");
   sum = 1000;
-  while (1) {
-    ugets(up, string);
-    uprints(up, " ");
-    uprints(up, string);
-    uprints(up, "\n\r");
-    if (strcmp(string, "end") == 0) break;
+  // while (1) {
+  //   ugets(up, string);
+  //   uprints(up, " ");
+  //   uprints(up, string);
+  //   uprints(up, "\n\r");
+  //   if (strcmp(string, "end") == 0) break;
+  // }
+
+  for(int i = 0; i<4 ;i++){
+    up = &uart[i];
+
+    int FUARTCLK = 7380000;
+    int baudD = *((up -> base) + UARTIBRD);
+    int baudR = FUARTCLK / (16 * baudD);
+
+    uprintf(&uart[0], "UART[%d] BaudRate: %d\n", i, baudR);
+    uprintf(&uart[0], "UART[%d] Line Control Register: 0x%x\n", i, *((up -> base) + UARTIBRD));
   }
 
   uprints(up, "Compute sum of array:\n\r");
